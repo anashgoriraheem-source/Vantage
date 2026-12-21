@@ -17,19 +17,19 @@ not cloud storage; only a verified remote hash counts as SYNCED.
 | Uncommitted changes | None at last check (after local commit; this status update itself is then committed) |
 | Untracked files | None at last check |
 | Synchronisation status | **AUTHENTICATION_REQUIRED** |
-| Outstanding errors | (1) GitHub CLI `gh` was not installed at inspection (winget install attempted 2026-12-21 — verify with `gh --version`). (2) No GitHub authentication configured (no `gh` session, no SSH keys, no `GITHUB_*` env vars found — names checked only, values never read). (3) Local git identity is the machine placeholder (`OpenJarvis User <user@localhost>`): owner should set a real `user.name`/`user.email` before the first push so commit attribution is correct. (4) Remote `VANTAGE-RESEARCH-INTELLIGENCE` not created/verified — do not claim cloud storage. |
+| Outstanding errors | (1) ~~`gh` missing~~ RESOLVED 2026-12-21: GitHub CLI 2.108.0 installed via winget (`C:\Program Files\GitHub CLI\gh.exe`). (2) REMAINING: not logged in — `gh auth status` → "You are not logged into any GitHub hosts" (exit 1); no SSH keys, no `GITHUB_*` env vars (names checked only). Owner must run `gh auth login` interactively. (3) Local git identity is the machine placeholder (`OpenJarvis User <user@localhost>`): owner should set a real `user.name`/`user.email` before the first push so commit attribution is correct. (4) Remote `VANTAGE-RESEARCH-INTELLIGENCE` not created/verified — do not claim cloud storage. |
 
 Status labels used: SYNCED · LOCAL_CHANGES_PENDING · PUSH_FAILED ·
 AUTHENTICATION_REQUIRED · CONFLICT_DETECTED · VERIFICATION_REQUIRED.
 
 ## Required authentication step (exact)
 
-Git 2.56.1 is installed and Git Credential Manager is configured, but `gh`
-was absent and no authenticated GitHub session exists. To create the remote:
+Git 2.56.1 and GitHub CLI 2.108.0 are installed and Git Credential Manager is
+configured, but no authenticated GitHub session exists (`gh auth status` exit 1).
+To create the remote:
 
 ```powershell
-winget install --id GitHub.cli -e        # if gh still missing
-gh auth login                              # interactive browser/OAuth login by the account owner
+gh auth login                              # interactive browser/OAuth login by the account owner (only remaining auth step)
 gh auth status                             # must report logged in
 git config user.name "<real name>"         # replace placeholder identity
 git config user.email "<real email>"
@@ -58,3 +58,4 @@ first (`gh repo view <owner>/VANTAGE-RESEARCH-INTELLIGENCE`) before pushing.
 | 2026-12-21 | Local preparation | `.gitignore`, `.env.example` (placeholders only, nothing active), `README.md`, `CONTRIBUTING.md`, this file created; no LICENSE (owner/rights review pending — see CONTRIBUTING.md) |
 | 2026-12-21 | Local commit created | `294f277` on `main` (7 files); identity is machine placeholder — see Outstanding errors |
 | 2026-12-21 | Tooling check (continued) | `winget install GitHub.cli` still running at last check (no `gh.exe` yet); GitHub Desktop is installed (`C:\ProgramData\Anash\GitHubDesktop\bin\github.bat`) but is GUI-only and was not used to create/push a remote non-interactively. `gh auth login` by the account owner remains the required step |
+| 2026-12-21 | GitHub CLI installed + auth checked | winget completed: `gh 2.108.0 (2026-12-16)` at `C:\Program Files\GitHub CLI\gh.exe`, EXIT:0. `gh auth status` → not logged into any host (exit 1). Status stays **AUTHENTICATION_REQUIRED**; no remote created, no push attempted/claimed |
