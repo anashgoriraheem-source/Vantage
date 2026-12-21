@@ -10,11 +10,11 @@ storage; only a verified remote hash counts as pushed/verified.
 | Remote state at connection | NOT empty: `main@be16308` "Initial commit", README placeholder only. Merged, history preserved |
 | Current branch | main (tracking origin/main) |
 | Latest local commit | See `git log -1` (this file lags its own commit by design; history below records verified pushes) |
-| Latest verified remote commit | `c35c19730ecd88cc149b1bfc342cb21962aa47b6` — verified by `git ls-remote origin` = local HEAD post-push (superseded by this confirmation commit — see Audit history) |
-| Last successful push | 2026-12-21 — `e0af34a..c35c197 main -> main`, exit 0 (HTTPS credential manager) |
+| Latest verified remote commit | `734e625501ace314d44cd0bc3945c0aca9b92a52` feat(phase-01) — verified by `git ls-remote origin` = local HEAD (superseded by this confirmation commit — see Audit history) |
+| Last successful push | 2026-12-21 — `fb69cf5..734e625 main -> main`, exit 0 (HTTPS credential manager) |
 | Completed volumes | 0 / 20 (Vol 01 IN PROGRESS) |
 | Pending volumes | 20 (incl. Vol 01 completion) |
-| Tracked files | 46 (at c35c197) |
+| Tracked files | 110 (at 734e625) |
 | Uncommitted changes | None except files in current milestone working set |
 | Push failures | None since connection. `gh` CLI session absent (API commands unavailable) — git push works |
 | Excluded files | `.env`/secrets/caches/DBs/binaries via `.gitignore`; licensed/raw datasets external (none acquired yet) — see Files table |
@@ -51,3 +51,4 @@ name superseded before any remote was created for it).
 | 2026-12-21 | Merge + first verified push | `--allow-unrelated-histories` merge e0af34a; README conflict → expanded README; push exit 0; ls-remote = e0af34a = local HEAD → **REMOTE VERIFIED** |
 | 2026-12-21 | Phase 1–2 + Vol 01 draft | Structure 01–27, registers (20 sources, 8 datasets, 5 claims), management docs, dir READMEs, Vol 01 draft — commit `c35c197`, 46 tracked files |
 | 2026-12-21 | Verified push c35c197 | Push exit 0; `ls-remote` HEAD = `c35c197` = local HEAD → **REMOTE VERIFIED**; secret scan clean, no `.env` present |
+| 2026-12-21 | Engineering Phase 1 pushed | `734e625` feat(phase-01), 110 tracked files; push exit 0, ls-remote = HEAD → **REMOTE VERIFIED**. Tests: 28 passed, coverage 90.83%, ruff/mypy clean |
