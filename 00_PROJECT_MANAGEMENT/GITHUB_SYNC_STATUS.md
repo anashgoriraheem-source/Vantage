@@ -1,61 +1,52 @@
 # VANTAGE — GitHub Sync Status
 
-Updated after each synchronisation attempt (see README §14). A local commit is
-not cloud storage; only a verified remote hash counts as SYNCED.
+Updated after each synchronisation (README §14). A local commit is not cloud
+storage; only a verified remote hash counts as pushed/verified.
 
 | Field | Value |
 |---|---|
-| Repository name | VANTAGE-RESEARCH-INTELLIGENCE |
-| Remote repository address | _Not created yet — no remote configured_ |
-| Current branch | main |
-| Latest local commit | `294f277` docs: initialise VANTAGE-RESEARCH-INTELLIGENCE repository structure and independent audit initiation (superseded by this sync-status update commit — see `git log -1`) |
-| Latest verified remote commit | None — no remote exists yet |
-| Last successful push timestamp | None — no push has occurred |
-| Completed research volumes | 0 |
-| Incomplete volumes | 20 (target programme size; none supplied/committed yet — AUD-001) |
-| Tracked files | 7 |
-| Uncommitted changes | None at last check (after local commit; this status update itself is then committed) |
-| Untracked files | None at last check |
-| Synchronisation status | **AUTHENTICATION_REQUIRED** |
-| Outstanding errors | (1) ~~`gh` missing~~ RESOLVED 2026-12-21: GitHub CLI 2.108.0 installed via winget (`C:\Program Files\GitHub CLI\gh.exe`). (2) REMAINING: not logged in — `gh auth status` → "You are not logged into any GitHub hosts" (exit 1); no SSH keys, no `GITHUB_*` env vars (names checked only). Owner must run `gh auth login` interactively. (3) Local git identity is the machine placeholder (`OpenJarvis User <user@localhost>`): owner should set a real `user.name`/`user.email` before the first push so commit attribution is correct. (4) Remote `VANTAGE-RESEARCH-INTELLIGENCE` not created/verified — do not claim cloud storage. |
+| Repository name | Vantage (owner: anashgoriraheem-source) |
+| Repository URL / remote | https://github.com/anashgoriraheem-source/Vantage.git · `origin` (HTTPS) |
+| Remote state at connection | NOT empty: `main@be16308` "Initial commit", README placeholder only. Merged, history preserved |
+| Current branch | main (tracking origin/main) |
+| Latest local commit | See `git log -1` (this file lags its own commit by design; history below records verified pushes) |
+| Latest verified remote commit | `e0af34a1783585fb853043e5cf51f308a4e3fa70` (merge of remote initial commit) — verified by `git ls-remote` + `rev-parse HEAD = origin/main` post-push; later milestone commits verified in Audit history |
+| Last successful push | 2026-12-21 — `be16308..e0af34a main -> main`, exit 0 (HTTPS credential manager). Later pushes recorded below |
+| Completed volumes | 0 / 20 (Vol 01 IN PROGRESS) |
+| Pending volumes | 20 (incl. Vol 01 completion) |
+| Tracked files | See `git ls-files | wc -l` at last check (history below) |
+| Uncommitted changes | None except files in current milestone working set |
+| Push failures | None since connection. `gh` CLI session absent (API commands unavailable) — git push works |
+| Excluded files | `.env`/secrets/caches/DBs/binaries via `.gitignore`; licensed/raw datasets external (none acquired yet) — see Files table |
+| Synchronisation status | **REMOTE VERIFIED** (at last verified push; re-verify after each push) |
+| Outstanding errors | Owner `gh auth login` still required for `gh` API use; git identity placeholder `OpenJarvis User <user@localhost>` — set real name/email; licence decision pending (GAP-06). No push errors |
 
-Status labels used: SYNCED · LOCAL_CHANGES_PENDING · PUSH_FAILED ·
-AUTHENTICATION_REQUIRED · CONFLICT_DETECTED · VERIFICATION_REQUIRED.
+Labels: NOT STARTED · IN PROGRESS · LOCALLY SAVED · COMMITTED · PUSHED ·
+REMOTE VERIFIED · BLOCKED. (Legacy label AUTHENTICATION_REQUIRED superseded
+2026-12-21 for git operations once push verified; retained in history.)
 
-## Required authentication step (exact)
+## Authentication note (exact remaining step)
 
-Git 2.56.1 and GitHub CLI 2.108.0 are installed and Git Credential Manager is
-configured, but no authenticated GitHub session exists (`gh auth status` exit 1).
-To create the remote:
+Git HTTPS push/pull works (verified `e0af34a`). GitHub CLI 2.108.0 is installed
+but `gh auth status` = not logged in. For API operations only, owner runs:
+`gh auth login` · `gh auth status` · `git config user.name "<real>"` ·
+`git config user.email "<real email>"`. Do NOT create a second repository —
+`Vantage` above is the sole destination (earlier VANTAGE-RESEARCH-INTELLIGENCE
+name superseded before any remote was created for it).
 
-```powershell
-gh auth login                              # interactive browser/OAuth login by the account owner (only remaining auth step)
-gh auth status                             # must report logged in
-git config user.name "<real name>"         # replace placeholder identity
-git config user.email "<real email>"
-gh repo create VANTAGE-RESEARCH-INTELLIGENCE --public --source=. --remote=origin --push --description "A comprehensive, evidence-based financial market research and historical intelligence knowledge base covering Indian and international financial markets from 2001–2026. Includes historical research, economic analysis, financial event databases, quantitative methodologies, feature engineering, machine-learning research and predictive intelligence architecture."
-```
+## Files that could not be uploaded
 
-Alternative (manual): create the empty repo at github.com as
-`VANTAGE-RESEARCH-INTELLIGENCE`, then
-`git remote add origin https://github.com/<owner>/VANTAGE-RESEARCH-INTELLIGENCE.git`
-and `git push -u origin main`. After either path, verify the remote hash and
-update this file to SYNCED. If the repo already exists elsewhere, inspect it
-first (`gh repo view <owner>/VANTAGE-RESEARCH-INTELLIGENCE`) before pushing.
-
-## Files that could not be uploaded (with reason/alternative)
-
-| File / deliverable | Location | Reason | Alternative storage |
+| Item | Location | Reason | Alternative |
 |---|---|---|---|
-| All 20 research volumes, datasets, scripts | Not yet supplied to this repository | Owner has not added/committed them (AUD-001); nothing to upload | Add to this repo incrementally per README §14 once supplied |
-| `_None_ (secrets/licensed data)` | — | None exist in workspace at initiation; .gitignore excludes secrets by design | Register external location/permission per README §11 if such data is later acquired |
+| Research volumes 02–20, event DB, features | Not yet created (Vol 01 draft only) | Programme in progress — Phases 3–7 pending | Build incrementally; commit/push/verify per milestone |
+| Licensed exchange/index raw data (future) | External providers (register per dataset) | Redistribution restricted without licence; GitHub size limits | Store metadata + permitted aggregates; document retrieval in DATASET_REGISTER |
+| Secrets (`.env`, keys) | Never in repo | Security (§11) | `.env` locally + `.env.example` placeholders only |
 
 ## Audit history
 
 | Timestamp (IST) | Event | Detail |
 |---|---|---|
-| 2026-12-21 | Inspection | `git` 2.56.1 present; `gh` NOT FOUND (`CommandNotFoundException`); no SSH keys; no `GITHUB_*` env names; credential.helper=manager; workspace had only `VALIDATION/` (audit initiation + tracker) untracked, branch renamed master→main |
-| 2026-12-21 | Local preparation | `.gitignore`, `.env.example` (placeholders only, nothing active), `README.md`, `CONTRIBUTING.md`, this file created; no LICENSE (owner/rights review pending — see CONTRIBUTING.md) |
-| 2026-12-21 | Local commit created | `294f277` on `main` (7 files); identity is machine placeholder — see Outstanding errors |
-| 2026-12-21 | Tooling check (continued) | `winget install GitHub.cli` still running at last check (no `gh.exe` yet); GitHub Desktop is installed (`C:\ProgramData\Anash\GitHubDesktop\bin\github.bat`) but is GUI-only and was not used to create/push a remote non-interactively. `gh auth login` by the account owner remains the required step |
-| 2026-12-21 | GitHub CLI installed + auth checked | winget completed: `gh 2.108.0 (2026-12-16)` at `C:\Program Files\GitHub CLI\gh.exe`, EXIT:0. `gh auth status` → not logged into any host (exit 1). Status stays **AUTHENTICATION_REQUIRED**; no remote created, no push attempted/claimed |
+| 2026-12-21 | Local initialisation | git 2.56.1; gh absent then winget-installed 2.108.0; branch `main`; VALIDATION audit initiation (AUD-001/002); commits 294f277/0311ccf/758bde7 (AUTHENTICATION_REQUIRED era) |
+| 2026-12-21 | Remote inspected | `ls-remote` → `be16308 main` (NOT empty); fetch showed single README placeholder commit by repo owner |
+| 2026-12-21 | Merge + first verified push | `--allow-unrelated-histories` merge e0af34a; README conflict → expanded README; push exit 0; ls-remote = e0af34a = local HEAD → **REMOTE VERIFIED** |
+| 2026-12-21 | Phase 1–2 + Vol 01 draft | Structure 01–27, registers (20 sources, 8 datasets, 5 claims), management docs, dir READMEs, Vol 01 draft — committed & pushed at this milestone (hashes in git log; remote re-verified before this file's commit) |

@@ -1,0 +1,37 @@
+# VANTAGE — Project Progress
+
+Updated: 2026-12-21 · Repository: anashgoriraheem-source/Vantage · Branch `main` ·
+Sync detail: GITHUB_SYNC_STATUS.md (labels: NOT STARTED / IN PROGRESS / LOCALLY SAVED /
+COMMITTED / PUSHED / REMOTE VERIFIED / BLOCKED).
+
+## Phase status
+
+| Phase | Scope | Status | Evidence |
+|---|---|---|---|
+| 1 Environment & initialisation | Inspect tools, connect remote, structure, README/management, initial verified push | **REMOTE VERIFIED** (initial structure) | Remote found at `be16308` (README only); merged `e0af34a`; pushed & ls-remote verified. gh 2.108.0 installed; push via HTTPS credential manager (`gh auth login` still outstanding for API use) |
+| 2 Source discovery | Source + dataset registers, access/licence, gaps | **IN PROGRESS** | SOURCE_REGISTER.csv (20 sources, reachability checked 2026-12-21); DATASET_REGISTER.csv (8 candidate datasets, 0 downloaded) |
+| 3 Foundational history (Vols 01–04) | Global/Indian history, cycles, Indian macro | **IN PROGRESS** (Vol 01 draft begun) | 01_GLOBAL_MARKET_HISTORY/VOLUME_01.md (skeleton + period framework; no figures until pinned) |
+| 4 Events & crises | Chronology, case studies, event DB | NOT STARTED | — |
+| 5 Quantitative research | Real-data scripts/metrics | NOT STARTED (blocked on dataset acquisition) | — |
+| 6 Volumes 05–20 | Remaining encyclopedia | NOT STARTED | Directory READMEs created |
+| 7 Integration | Features/regimes/ML/validation/risk/architecture | NOT STARTED | — |
+| 8 Final audit | Full-repo verification | NOT STARTED | Audit initiation only (VALIDATION/) |
+
+## Volumes completed / in progress / pending
+
+| Category | Count |
+|---|---|
+| Completed (sourced, validated, remote-verified) | 0 / 20 |
+| In progress | 1 (Vol 01) |
+| Not started | 19 |
+
+## Datasets & events
+
+Downloaded+validated datasets: **0**. Registered candidates: 8. Event records created: **0**
+(database not yet built — Vol 17). Registers: DATASET_REGISTER.csv, CLAIM_VERIFICATION_REGISTER.csv.
+
+## Last completed task (resume point)
+
+Phase 1 structure + Phase 2 registers + Vol 01 draft skeleton. **Next:** pin Vol 01 dated claims
+to primary sources (CLM-0005), test-acquire DS-004/DS-007 (public downloads), then Vol 02 scope.
+Uncommitted/untracked state and push errors: see GITHUB_SYNC_STATUS.md.

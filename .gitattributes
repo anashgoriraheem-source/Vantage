@@ -1,0 +1,13 @@
+# Normalise text; keep datasets byte-stable where noted.
+* text=auto eol=lf
+*.md text eol=lf
+*.py text eol=lf
+*.csv text eol=lf
+*.json text eol=lf
+*.jsonl text eol=lf
+# Large/raw datasets: do not commit without licence + size check (README §11).
+# If Git LFS is adopted for a specific permitted dataset, record it in
+# 00_PROJECT_MANAGEMENT/DATASET_REGISTER.csv before adding LFS rules here.
+*.parquet binary
+*.feather binary
+*.xlsx binary

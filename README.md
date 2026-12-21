@@ -116,10 +116,10 @@ permission basis in the source register / sync status instead of committing copi
 
 | Item | Status (2026-12-21) |
 |---|---|
-| Remote GitHub repository | Not yet created — `AUTHENTICATION_REQUIRED` (gh was absent; install + `gh auth login` required) |
-| Local repository | Initialised, branch `main`, first commit pending with this documentation set |
-| Research volumes committed | 0 of 20 (none supplied yet) |
-| Datasets / scripts committed | 0 (none supplied yet) |
+| Remote GitHub repository | https://github.com/anashgoriraheem-source/Vantage.git — verified (`e0af34a` pushed & ls-remote confirmed 2026-12-21; `gh auth login` still outstanding for API use, HTTPS push works via credential manager) |
+| Local repository | Branch `main`, tracking `origin/main`; structure in `00_PROJECT_MANAGEMENT/` + dirs 01–27 |
+| Research volumes completed | 0 of 20 (Vol. 01 IN PROGRESS draft; 19 not started) |
+| Datasets / scripts committed | 0 datasets downloaded (8 candidates registered); 1 pipeline script (directory-README generator) |
 | Validation reports committed | Audit initiation + progress tracker (`VALIDATION/`) |
 | Outstanding blocker | AUD-001: supply latest completed volume into this repo |
 
