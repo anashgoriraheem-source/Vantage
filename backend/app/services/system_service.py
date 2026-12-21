@@ -39,8 +39,11 @@ CAPABILITIES: tuple[CapabilitySchema, ...] = (
     ),
     CapabilitySchema(
         name="market_intelligence",
-        status="planned",
-        description="Market overview/regime analysis (Phase 3).",
+        status="implemented",
+        description=(
+            "Phase 3 intelligence engine: overview/direction/breadth, "
+            "stock/sector analytics, regimes, anomalies, correlations."
+        ),
     ),
     CapabilitySchema(
         name="quantitative_analysis",

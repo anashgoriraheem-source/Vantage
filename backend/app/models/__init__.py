@@ -1,6 +1,7 @@
 """ORM models. Importing this package registers all tables on Base.metadata."""
 
 from app.models.base import Base, BaseModel
+from app.models.intelligence import AnalysisRun
 from app.models.market_data import (
     CorporateAction,
     DataIngestionJob,
@@ -18,6 +19,7 @@ from app.models.market_data import (
 )
 
 __all__ = [
+    "AnalysisRun",
     "Base",
     "BaseModel",
     "CorporateAction",

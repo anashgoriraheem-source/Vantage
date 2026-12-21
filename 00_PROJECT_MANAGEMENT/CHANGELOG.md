@@ -1,5 +1,19 @@
 # VANTAGE — Changelog
 
+## 2026-12-21 — Engineering Phase 3: market intelligence engine
+
+- `backend/app/intelligence/` (core/calculations/repositories/services/schemas):
+  returns, OLS-trend t-stats, momentum, volatility (own-history percentiles),
+  volume, breadth, deterministic regimes + history/transitions, MAD-robust-z
+  anomalies (std fallback MAD=0), aligned-date Pearson/Spearman, equal-weight
+  sector proxies/rotation, tanh component scores, Part-13 explainable envelope.
+  All §16 endpoints; POST /analyze persists AnalysisRun (migration
+  7d063afe51dc) with config-hash + data-fingerprint cache.
+- Live-verified on local NIFTY 50 DB (61 bars): total +9.57%, ann. vol 15.24%
+  NORMAL, regime BULLISH_TRENDING (t=16.38); sectors 422 (none tagged).
+  Bugs fixed via tests: flat-series slope guard, MAD=0 fallback.
+  Docs `docs/market-intelligence/` (13 files). Phase 4 not started.
+
 ## 2026-12-21 — Engineering Phase 2: financial data engine
 
 - Migration `586066533cf3` (13 tables: instruments/identifiers/history, indices/

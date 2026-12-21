@@ -33,6 +33,17 @@ from app.data_engine.seed import seed_reference_data
 from app.database.health import SqlDatabaseHealthChecker
 from app.database.session import make_engine, make_session_factory
 from app.domain.exceptions.errors import DomainError, DomainNotFoundError
+from app.intelligence.core.analysis_service import AnalysisService
+from app.intelligence.services.market_intelligence_service import (
+    MarketIntelligenceService,
+)
+from app.intelligence.services.regime_service import RegimeService
+from app.intelligence.services.sector_intelligence_service import (
+    SectorIntelligenceService,
+)
+from app.intelligence.services.stock_intelligence_service import (
+    StockIntelligenceService,
+)
 from app.services.data_service import DataQueryService
 from app.services.system_service import SystemService
 
@@ -154,6 +165,11 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     app.state.provider_registry = provider_registry
     app.state.data_query_service = DataQueryService(provider_registry)
     app.state.ingestion_service = IngestionService(session_factory, provider_registry, settings)
+    app.state.stock_intelligence_service = StockIntelligenceService()
+    app.state.market_intelligence_service = MarketIntelligenceService()
+    app.state.sector_intelligence_service = SectorIntelligenceService()
+    app.state.regime_service = RegimeService()
+    app.state.analysis_service = AnalysisService()
 
     origins = cors_origins(settings)
     if origins:

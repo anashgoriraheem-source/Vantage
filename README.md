@@ -159,6 +159,14 @@ connector live-verified locally — datasets stay local/uncommitted per licence;
 official NSE/BSE channels designed-only/unavailable), layered RAW→STANDARDIZED
 storage, quality engine, calendars/coverage, ingestion jobs and the §18 APIs
 (`/instruments`, `/market/*`, `/data/*`). See `docs/data-engine/`. Quant/ML
-remain later phases. No `LICENSE` file yet:
+remain later phases. **Phase 3 (market intelligence engine) is implemented:**
+deterministic, explainable analytics over Phase-2 data — market
+overview/direction/breadth/conditions, per-instrument
+performance/trend/momentum/volatility/volume/relative-strength, sector
+proxies/rotation/correlation, rule-based regimes with history/transitions,
+robust-z anomalies, aligned-date correlations, transparent component scores,
+and persisted/cached `POST /intelligence/analyze` runs. See
+`docs/market-intelligence/`. Phase-4 quant indicators/ML not yet implemented.
+No `LICENSE` file yet:
 owner/rights decision pending (see CONTRIBUTING.md) — deliberate adjustment to
 the target tree, not an omission.

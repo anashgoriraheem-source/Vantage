@@ -8,6 +8,7 @@ SQLAlchemy==2.1.10
 alembic==1.20.1
 psycopg[binary]==3.3.10
 httpx==0.29.0
+numpy==2.5.5
 # Phase 2 Parquet import (optional at runtime; exact pin unavailable on dev
 # machine where App Control blocks pyarrow DLL — see docs/data-engine/).
 pyarrow>=17,<19
