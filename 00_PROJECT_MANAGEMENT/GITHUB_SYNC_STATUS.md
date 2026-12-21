@@ -10,11 +10,11 @@ storage; only a verified remote hash counts as pushed/verified.
 | Remote state at connection | NOT empty: `main@be16308` "Initial commit", README placeholder only. Merged, history preserved |
 | Current branch | main (tracking origin/main) |
 | Latest local commit | See `git log -1` (this file lags its own commit by design; history below records verified pushes) |
-| Latest verified remote commit | `e0af34a1783585fb853043e5cf51f308a4e3fa70` (merge of remote initial commit) — verified by `git ls-remote` + `rev-parse HEAD = origin/main` post-push; later milestone commits verified in Audit history |
-| Last successful push | 2026-12-21 — `be16308..e0af34a main -> main`, exit 0 (HTTPS credential manager). Later pushes recorded below |
+| Latest verified remote commit | `c35c19730ecd88cc149b1bfc342cb21962aa47b6` — verified by `git ls-remote origin` = local HEAD post-push (superseded by this confirmation commit — see Audit history) |
+| Last successful push | 2026-12-21 — `e0af34a..c35c197 main -> main`, exit 0 (HTTPS credential manager) |
 | Completed volumes | 0 / 20 (Vol 01 IN PROGRESS) |
 | Pending volumes | 20 (incl. Vol 01 completion) |
-| Tracked files | See `git ls-files | wc -l` at last check (history below) |
+| Tracked files | 46 (at c35c197) |
 | Uncommitted changes | None except files in current milestone working set |
 | Push failures | None since connection. `gh` CLI session absent (API commands unavailable) — git push works |
 | Excluded files | `.env`/secrets/caches/DBs/binaries via `.gitignore`; licensed/raw datasets external (none acquired yet) — see Files table |
@@ -49,4 +49,5 @@ name superseded before any remote was created for it).
 | 2026-12-21 | Local initialisation | git 2.56.1; gh absent then winget-installed 2.108.0; branch `main`; VALIDATION audit initiation (AUD-001/002); commits 294f277/0311ccf/758bde7 (AUTHENTICATION_REQUIRED era) |
 | 2026-12-21 | Remote inspected | `ls-remote` → `be16308 main` (NOT empty); fetch showed single README placeholder commit by repo owner |
 | 2026-12-21 | Merge + first verified push | `--allow-unrelated-histories` merge e0af34a; README conflict → expanded README; push exit 0; ls-remote = e0af34a = local HEAD → **REMOTE VERIFIED** |
-| 2026-12-21 | Phase 1–2 + Vol 01 draft | Structure 01–27, registers (20 sources, 8 datasets, 5 claims), management docs, dir READMEs, Vol 01 draft — committed & pushed at this milestone (hashes in git log; remote re-verified before this file's commit) |
+| 2026-12-21 | Phase 1–2 + Vol 01 draft | Structure 01–27, registers (20 sources, 8 datasets, 5 claims), management docs, dir READMEs, Vol 01 draft — commit `c35c197`, 46 tracked files |
+| 2026-12-21 | Verified push c35c197 | Push exit 0; `ls-remote` HEAD = `c35c197` = local HEAD → **REMOTE VERIFIED**; secret scan clean, no `.env` present |
