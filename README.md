@@ -1,4 +1,4 @@
-# VANTAGE-RESEARCH-INTELLIGENCE
+# Vantage — VANTAGE Research Intelligence
 
 A comprehensive, evidence-based financial market research and historical intelligence
 knowledge base covering Indian and international financial markets from 2001–2026.
@@ -6,12 +6,18 @@ Includes historical research, economic analysis, financial event databases,
 quantitative methodologies, feature engineering, machine-learning research and
 predictive intelligence architecture.
 
-> **Current actual state (2026-12-21):** Repository initialised locally; remote
-> GitHub creation is **pending authentication** (see
-> `00_PROJECT_MANAGEMENT/GITHUB_SYNC_STATUS.md`). No research volume has been
-> supplied or committed yet — see §12. This README will be updated to reflect
-> actual state after every milestone; it does not claim deliverables that do
-> not yet exist in the repository.
+> **Repository:** https://github.com/anashgoriraheem-source/Vantage.git (branch `main`).
+> The earlier working name "VANTAGE-RESEARCH-INTELLIGENCE" was superseded by this
+> existing remote on 2026-12-21; no second repository was created. Remote initial
+> commit (`be16308`, placeholder README) was merged — not overwritten — and its
+> history preserved.
+>
+> **Current actual state (2026-12-21):** Project structure, management registers,
+> and Volume 01 draft are being built incrementally (see
+> `00_PROJECT_MANAGEMENT/PROJECT_PROGRESS.md` and `GITHUB_SYNC_STATUS.md`).
+> Push requires owner GitHub authentication (`gh auth login`) if not already
+> signed in — never claimed without remote verification. No research volume is
+> marked complete until sourced, validated, committed, and remotely verified.
 
 ## 1. Project overview
 
