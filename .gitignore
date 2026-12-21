@@ -1,0 +1,69 @@
+# VANTAGE-RESEARCH-INTELLIGENCE — exclusions for secrets, environments, caches, temps.
+# Research deliverables (*.md, *.csv, *.jsonl, *.json, *.py, *.ipynb, *.xlsx registers)
+# are intentionally NOT ignored and must be committed. If a deliverable cannot be
+# committed (size/licence), document it in 00_PROJECT_MANAGEMENT/GITHUB_SYNC_STATUS.md
+# with location, reason, and alternative storage. Never silently exclude research.
+
+# --- Secrets / credentials (never commit) ---
+.env
+.env.*
+!.env.example
+*credentials*.json
+*secret*.json
+*token*.json
+*.pem
+*.key
+id_rsa*
+id_ed25519*
+.netrc
+apikeys.*
+secrets/
+
+# --- Python environments / caches ---
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+
+# --- Node / tooling caches ---
+node_modules/
+.npm/
+.cache/
+
+# --- Temporary / OS noise ---
+*.tmp
+*.temp
+*.bak
+*.swp
+*~
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# --- Local databases that may hold restricted data ---
+*.sqlite
+*.sqlite3
+*.db
+*.duckdb
+
+# --- Large temporary downloads / generated binaries ---
+downloads_tmp/
+tmp/
+temp/
+*.zip
+*.tar
+*.tar.gz
+*.7z
+*.exe
+*.dll
+*.so
+__pycache__/
+*.pyc
+
+# NOTE: raw datasets are committed only when licence and GitHub size limits permit.
+# See README.md §11 (licensing) and GITHUB_SYNC_STATUS.md for externally hosted data.
