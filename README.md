@@ -153,6 +153,12 @@ local / PostgreSQL production). Endpoints: `GET /api/v1/health`,
 Setup: see `docs/development/setup-guide.md`; architecture in `docs/architecture/`,
 database in `docs/database/`, conventions in `docs/api/api-conventions.md`.
 Phase 1 implements foundation only — market data/quant/ML are later phases and
-are reported `planned`, never claimed operational. No `LICENSE` file yet:
+are reported `planned`, never claimed operational. **Phase 2 (financial data
+engine) is implemented:** provider registry (manual import verified; Yahoo
+connector live-verified locally — datasets stay local/uncommitted per licence;
+official NSE/BSE channels designed-only/unavailable), layered RAW→STANDARDIZED
+storage, quality engine, calendars/coverage, ingestion jobs and the §18 APIs
+(`/instruments`, `/market/*`, `/data/*`). See `docs/data-engine/`. Quant/ML
+remain later phases. No `LICENSE` file yet:
 owner/rights decision pending (see CONTRIBUTING.md) — deliberate adjustment to
 the target tree, not an omission.

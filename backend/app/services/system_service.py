@@ -31,8 +31,11 @@ CAPABILITIES: tuple[CapabilitySchema, ...] = (
     ),
     CapabilitySchema(
         name="market_data",
-        status="planned",
-        description="Financial data engine (Phase 2). No data is fetched in Phase 1.",
+        status="implemented",
+        description=(
+            "Phase 2 data engine: local import + Yahoo connector; "
+            "official NSE/BSE channels unavailable (see /data/providers)."
+        ),
     ),
     CapabilitySchema(
         name="market_intelligence",

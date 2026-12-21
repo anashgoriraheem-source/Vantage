@@ -21,8 +21,23 @@ def test_engine_session_and_health(settings):
         engine.dispose()
 
 
-def test_no_speculative_business_tables():
-    assert Base.metadata.tables == {}
+def test_phase2_tables_registered():
+    expected = {
+        "exchanges",
+        "instruments",
+        "instrument_identifiers",
+        "instrument_symbol_history",
+        "market_indices",
+        "index_constituents",
+        "data_providers",
+        "historical_prices",
+        "corporate_actions",
+        "trading_calendar_days",
+        "ingestion_jobs",
+        "data_quality_issues",
+        "dataset_metadata",
+    }
+    assert expected.issubset(set(Base.metadata.tables))
 
 
 def test_get_db_dependency_yields_and_closes(settings):
@@ -63,7 +78,7 @@ def test_alembic_upgrade_downgrade_cycle(tmp_path, monkeypatch):
     try:
         tables = set(inspect(engine).get_table_names())
         assert "alembic_version" in tables
-        assert tables == {"alembic_version"}  # Phase 1: no business tables
+        assert "historical_prices" in tables and "instruments" in tables
     finally:
         engine.dispose()
     command.downgrade(cfg, "base")

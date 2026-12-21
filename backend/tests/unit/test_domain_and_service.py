@@ -44,7 +44,8 @@ def test_capabilities_honest_about_future_ml():
     assert caps["backend_infrastructure"] == "implemented"
     assert caps["database"] == "implemented"
     assert caps["predictive_analytics"] == "planned"
-    assert caps["market_data"] == "planned"
+    # Phase 2 implemented the data engine (local import + Yahoo connector).
+    assert caps["market_data"] == "implemented"
 
 
 def test_utc_iso_has_z_suffix():

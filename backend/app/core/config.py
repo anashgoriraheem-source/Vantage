@@ -35,8 +35,14 @@ class Settings(BaseSettings):
     ALLOWED_HOSTS: list[str] = Field(default_factory=list)
     ENABLE_DOCS: bool | None = None
     MAX_REQUEST_SIZE_BYTES: int = 1_000_000
+    # Phase 2 data-engine settings.
+    ENABLED_DATA_PROVIDERS: list[str] = Field(default_factory=lambda: ["manual_import", "yahoo"])
+    YAHOO_CHART_BASE_URL: str = "https://query1.finance.yahoo.com"
+    PROVIDER_HTTP_TIMEOUT_SECONDS: float = 15.0
+    DATA_ANOMALY_MOVE_PCT: float = 25.0
+    DATA_IMPORT_MAX_ROWS: int = 100_000
 
-    @field_validator("CORS_ORIGINS", "ALLOWED_HOSTS", mode="before")
+    @field_validator("CORS_ORIGINS", "ALLOWED_HOSTS", "ENABLED_DATA_PROVIDERS", mode="before")
     @classmethod
     def _split_csv(cls, value: object) -> object:
         if isinstance(value, str):

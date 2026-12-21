@@ -1,5 +1,20 @@
 # VANTAGE — Changelog
 
+## 2026-12-21 — Engineering Phase 2: financial data engine
+
+- Migration `586066533cf3` (13 tables: instruments/identifiers/history, indices/
+  constituents, providers, layered historical_prices RAW→STANDARDIZED with
+  NUMERIC prices, corporate_actions, calendars, jobs, quality issues, dataset
+  metadata). Provider registry + connectors (manual import verified; Yahoo
+  chart connector live-verified with 61 ^NSEI bars into local gitignored DB,
+  idempotent re-run; NSE/BSE official designed-only unavailable; Stooq
+  bot-check blocked, not integrated/circumvented). Quality engine (flagged,
+  never deleted), estimated-calendar engine, coverage vs actual rows,
+  synchronous idempotent ingestion jobs, CSV/JSON import (+Parquet code path;
+  pyarrow DLL blocked by App Control on dev machine). APIs: instruments,
+  market overview/indices/status/calendars, providers, ingestion jobs/import,
+  quality. Docs: `docs/data-engine/` (11 files). Phase 3 not started.
+
 ## 2026-12-21 — Engineering Phase 1: core backend foundation
 
 - Implemented `backend/` FastAPI foundation (config/logging/middleware/security,

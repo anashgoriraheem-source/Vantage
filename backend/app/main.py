@@ -27,9 +27,13 @@ from app.core.middleware import (
     error_body,
 )
 from app.core.security import cors_origins, trusted_hosts
+from app.data_engine.ingestion import IngestionService
+from app.data_engine.providers.registry import build_provider_registry
+from app.data_engine.seed import seed_reference_data
 from app.database.health import SqlDatabaseHealthChecker
 from app.database.session import make_engine, make_session_factory
 from app.domain.exceptions.errors import DomainError, DomainNotFoundError
+from app.services.data_service import DataQueryService
 from app.services.system_service import SystemService
 
 logger = get_logger(__name__)
@@ -110,6 +114,16 @@ def create_app(settings: Settings | None = None) -> FastAPI:
             settings.APP_ENV,
             settings.DATABASE_URL.split("://")[0],  # scheme only, never credentials
         )
+        # Seed reference data (exchanges/indices/providers; identifiers only).
+        # Failure here (e.g. migrations not yet applied) is logged, not fatal:
+        # /system/status will report the database as down accurately.
+        try:
+            seed_reference_data(app.state.session_factory, app.state.provider_registry)
+        except Exception as exc:  # noqa: BLE001 - startup must stay diagnosable
+            logger.warning(
+                "Reference-data seeding skipped (%s); run alembic upgrade head?",
+                type(exc).__name__,
+            )
         try:
             yield
         finally:
@@ -136,6 +150,10 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     app.state.system_service = SystemService.create(
         settings, SqlDatabaseHealthChecker(session_factory)
     )
+    provider_registry = build_provider_registry(settings)
+    app.state.provider_registry = provider_registry
+    app.state.data_query_service = DataQueryService(provider_registry)
+    app.state.ingestion_service = IngestionService(session_factory, provider_registry, settings)
 
     origins = cors_origins(settings)
     if origins:
