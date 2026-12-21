@@ -1,5 +1,15 @@
 # VANTAGE — Changelog
 
+## 2026-12-21 — Engineering Phase 1: core backend foundation
+
+- Implemented `backend/` FastAPI foundation (config/logging/middleware/security,
+  SQLAlchemy+Alembic SQLite/PostgreSQL, domain enums, system/health/version/
+  capabilities APIs, structured errors + request IDs), 28 tests (coverage
+  90.83%), Ruff/mypy clean, Alembic cycle + real uvicorn startup verified.
+  Docker/compose + CI workflow added (Docker not available locally — unverified build).
+  Exact dependency pins frozen (`requirements-lock.txt`). Docs in `docs/`.
+  Phase 2 not started.
+
 ## 2026-12-21 — Repository connection, structure, registers, Vol 01 draft
 
 - Connected workspace to existing remote `https://github.com/anashgoriraheem-source/Vantage.git`.

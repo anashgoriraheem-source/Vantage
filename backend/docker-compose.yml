@@ -1,0 +1,37 @@
+# Local development stack: backend + PostgreSQL.
+# Usage (from backend/): docker compose up --build
+# DATABASE_URL inside compose points at the db service; .env is optional overrides.
+services:
+  backend:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      APP_ENV: development
+      DATABASE_URL: postgresql+psycopg://vantage:vantage_dev_password@db:5432/vantage
+      LOG_LEVEL: INFO
+    depends_on:
+      db:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/api/v1/health', timeout=4)"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: vantage
+      POSTGRES_PASSWORD: vantage_dev_password  # local-dev only; override via .env in real deployments
+      POSTGRES_DB: vantage
+    volumes:
+      - vantage_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U vantage -d vantage"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  vantage_pgdata:

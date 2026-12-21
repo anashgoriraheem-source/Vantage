@@ -30,6 +30,12 @@ COMMITTED / PUSHED / REMOTE VERIFIED / BLOCKED).
 Downloaded+validated datasets: **0**. Registered candidates: 8. Event records created: **0**
 (database not yet built — Vol 17). Registers: DATASET_REGISTER.csv, CLAIM_VERIFICATION_REGISTER.csv.
 
+## Engineering phases (backend)
+
+| Phase | Status | Evidence |
+|---|---|---|
+| Phase 1 — Core Backend Foundation | COMPLETED (pending push verification at commit time) | FastAPI foundation in `backend/`; 28 tests passed, coverage 90.83%, ruff/mypy clean, Alembic upgrade/downgrade verified, real uvicorn startup verified (health/docs/openapi 200). Docker/Postgres configs prepared but Docker unavailable on dev machine — not build-verified. Phase 2 NOT started (awaiting authorisation) |
+
 ## Last completed task (resume point)
 
 Phase 1 structure + Phase 2 registers + Vol 01 draft skeleton. **Next:** pin Vol 01 dated claims

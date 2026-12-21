@@ -67,3 +67,12 @@ __pycache__/
 
 # NOTE: raw datasets are committed only when licence and GitHub size limits permit.
 # See README.md §11 (licensing) and GITHUB_SYNC_STATUS.md for externally hosted data.
+
+# --- Backend (Phase 1) ---
+backend/.venv/
+.coverage
+htmlcov/
+.mypy_cache/
+backend/vantage.db
+server-*.log
+

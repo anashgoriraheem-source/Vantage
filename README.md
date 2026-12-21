@@ -144,3 +144,15 @@ remote branch contains the expected commit** → update
 `00_PROJECT_MANAGEMENT/GITHUB_SYNC_STATUS.md`. A local commit is not cloud
 storage. Never use messages like "update"/"changes". On failure: keep files
 local, keep committing locally, mark sync pending, retry push, verify (§sync status).
+
+## Backend — Phase 1 foundation (engineering)
+
+FastAPI backend in `backend/` (Python ≥3.12, SQLAlchemy 2.x + Alembic, SQLite
+local / PostgreSQL production). Endpoints: `GET /api/v1/health`,
+`/api/v1/system/status|version|capabilities`; Swagger at `/docs` (dev).
+Setup: see `docs/development/setup-guide.md`; architecture in `docs/architecture/`,
+database in `docs/database/`, conventions in `docs/api/api-conventions.md`.
+Phase 1 implements foundation only — market data/quant/ML are later phases and
+are reported `planned`, never claimed operational. No `LICENSE` file yet:
+owner/rights decision pending (see CONTRIBUTING.md) — deliberate adjustment to
+the target tree, not an omission.
