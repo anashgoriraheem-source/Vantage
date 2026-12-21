@@ -8,14 +8,14 @@ not cloud storage; only a verified remote hash counts as SYNCED.
 | Repository name | VANTAGE-RESEARCH-INTELLIGENCE |
 | Remote repository address | _Not created yet — no remote configured_ |
 | Current branch | main |
-| Latest local commit | See Audit history below (updated after each commit) |
+| Latest local commit | `294f277` docs: initialise VANTAGE-RESEARCH-INTELLIGENCE repository structure and independent audit initiation (superseded by this sync-status update commit — see `git log -1`) |
 | Latest verified remote commit | None — no remote exists yet |
 | Last successful push timestamp | None — no push has occurred |
 | Completed research volumes | 0 |
 | Incomplete volumes | 20 (target programme size; none supplied/committed yet — AUD-001) |
-| Tracked files | See Audit history (updated after each commit) |
-| Uncommitted changes | Listed in Audit history |
-| Untracked files | Listed in Audit history |
+| Tracked files | 7 |
+| Uncommitted changes | None at last check (after local commit; this status update itself is then committed) |
+| Untracked files | None at last check |
 | Synchronisation status | **AUTHENTICATION_REQUIRED** |
 | Outstanding errors | (1) GitHub CLI `gh` was not installed at inspection (winget install attempted 2026-12-21 — verify with `gh --version`). (2) No GitHub authentication configured (no `gh` session, no SSH keys, no `GITHUB_*` env vars found — names checked only, values never read). (3) Local git identity is the machine placeholder (`OpenJarvis User <user@localhost>`): owner should set a real `user.name`/`user.email` before the first push so commit attribution is correct. (4) Remote `VANTAGE-RESEARCH-INTELLIGENCE` not created/verified — do not claim cloud storage. |
 
@@ -56,3 +56,5 @@ first (`gh repo view <owner>/VANTAGE-RESEARCH-INTELLIGENCE`) before pushing.
 |---|---|---|
 | 2026-12-21 | Inspection | `git` 2.56.1 present; `gh` NOT FOUND (`CommandNotFoundException`); no SSH keys; no `GITHUB_*` env names; credential.helper=manager; workspace had only `VALIDATION/` (audit initiation + tracker) untracked, branch renamed master→main |
 | 2026-12-21 | Local preparation | `.gitignore`, `.env.example` (placeholders only, nothing active), `README.md`, `CONTRIBUTING.md`, this file created; no LICENSE (owner/rights review pending — see CONTRIBUTING.md) |
+| 2026-12-21 | Local commit created | `294f277` on `main` (7 files); identity is machine placeholder — see Outstanding errors |
+| 2026-12-21 | Tooling check (continued) | `winget install GitHub.cli` still running at last check (no `gh.exe` yet); GitHub Desktop is installed (`C:\ProgramData\Anash\GitHubDesktop\bin\github.bat`) but is GUI-only and was not used to create/push a remote non-interactively. `gh auth login` by the account owner remains the required step |
