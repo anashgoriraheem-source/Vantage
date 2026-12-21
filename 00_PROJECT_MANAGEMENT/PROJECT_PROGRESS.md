@@ -35,7 +35,7 @@ Downloaded+validated datasets: **0**. Registered candidates: 8. Event records cr
 | Phase | Status | Evidence |
 |---|---|---|
 | Phase 1 — Core Backend Foundation | COMPLETED — remote verified `734e625` | FastAPI foundation in `backend/`; 28 tests passed, coverage 90.83%, ruff/mypy clean, Alembic upgrade/downgrade verified, real uvicorn startup verified (health/docs/openapi 200). Docker/Postgres configs prepared but Docker unavailable on dev machine — not build-verified. |
-| Phase 2 — Financial Data Engine | COMPLETED — see git log for verified push | Provider registry (manual import verified, Yahoo live-verified: 61 ^NSEI bars ingested locally, idempotent re-run 0 inserts; NSE/BSE designed-only unavailable; Stooq bot-blocked not integrated), layered RAW→STANDARDIZED NUMERIC storage, migration 586066533cf3, quality/calendar/coverage engines, ingestion jobs + CSV/JSON import (Parquet pyarrow DLL blocked on dev machine), §18 APIs. 58 tests passed at last full run (coverage ≥90% gates). Phase 3 NOT started. |
+| Phase 2 — Financial Data Engine | COMPLETED — remote verified `bcf4817` | Provider registry (manual import verified, Yahoo live-verified: 61 ^NSEI bars ingested locally, idempotent re-run 0 inserts; NSE/BSE designed-only unavailable; Stooq bot-blocked not integrated), layered RAW→STANDARDIZED NUMERIC storage, migration 586066533cf3, quality/calendar/coverage engines, ingestion jobs + CSV/JSON import (Parquet pyarrow DLL blocked on dev machine), §18 APIs. 58 tests passed at last full run (coverage ≥90% gates). Phase 3 NOT started. |
 
 ## Last completed task (resume point)
 
