@@ -17,9 +17,11 @@ from app.models.market_data import (
     MarketIndex,
     TradingCalendarDay,
 )
+from app.models.quantitative import QuantRun
 
 __all__ = [
     "AnalysisRun",
+    "QuantRun",
     "Base",
     "BaseModel",
     "CorporateAction",

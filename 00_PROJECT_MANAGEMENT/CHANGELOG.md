@@ -14,6 +14,20 @@
   Bugs fixed via tests: flat-series slope guard, MAD=0 fallback.
   Docs `docs/market-intelligence/` (13 files). Phase 4 not started.
 
+## 2026-12-25 — Engineering Phase 4: quantitative analysis engine
+
+- `backend/app/quantitative/` pure calculations + service + APIs: simple/log
+  returns, CAGR (session-based, configurable td), sample/population dispersion,
+  moment skew/Fisher excess kurtosis, rolling vol, drawdown episodes,
+  Sharpe/Sortino/Calmar/IR/Treynor/capture/gain-to-pain, OLS beta/alpha +
+  rolling, tracking error, time-series (SMA/EMA/streaks/autocorr), pairwise +
+  common-observation correlation/covariance matrices (pandas alignment),
+  portfolio (daily-rebalanced vs buy-and-hold, Euler vol contributions),
+  ranking (missing never rewarded), uncertainty (CIs, Fisher-z, seeded bootstrap).
+  Migration 114a80c2287d (quant_runs). Zero-vol Sharpe guard fixed.
+  Live-verified on local NIFTY data. Docs `docs/quantitative_*.md` (8 files).
+  Phase 5 not started.
+
 ## 2026-12-21 — Engineering Phase 2: financial data engine
 
 - Migration `586066533cf3` (13 tables: instruments/identifiers/history, indices/

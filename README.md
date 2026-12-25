@@ -166,7 +166,12 @@ performance/trend/momentum/volatility/volume/relative-strength, sector
 proxies/rotation/correlation, rule-based regimes with history/transitions,
 robust-z anomalies, aligned-date correlations, transparent component scores,
 and persisted/cached `POST /intelligence/analyze` runs. See
-`docs/market-intelligence/`. Phase-4 quant indicators/ML not yet implemented.
+`docs/market-intelligence/`. **Phase 4 (quantitative engine) is implemented:**
+returns/CAGR, volatility/dispersion, drawdown episodes, Sharpe/Sortino/Calmar/
+IR/Treynor/capture, beta/alpha + tracking error, distribution & time-series,
+pairwise/common correlation & covariance matrices, research-only portfolio
+mathematics (daily-rebalanced vs buy-and-hold labelled), transparent ranking,
+uncertainty utilities — under `/api/v1/quantitative/*`. See `docs/quantitative_*.md`.
 No `LICENSE` file yet:
 owner/rights decision pending (see CONTRIBUTING.md) — deliberate adjustment to
 the target tree, not an omission.

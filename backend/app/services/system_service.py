@@ -47,8 +47,12 @@ CAPABILITIES: tuple[CapabilitySchema, ...] = (
     ),
     CapabilitySchema(
         name="quantitative_analysis",
-        status="planned",
-        description="Technical/statistical/risk calculations (Phase 4).",
+        status="implemented",
+        description=(
+            "Phase 4 quantitative engine: returns, volatility, drawdown, "
+            "risk-adjusted metrics, beta/alpha, distribution, time-series, "
+            "matrices, portfolio research, ranking, uncertainty."
+        ),
     ),
     CapabilitySchema(
         name="historical_research",

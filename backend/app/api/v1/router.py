@@ -8,6 +8,7 @@ from app.api.v1.endpoints import (
     instruments,
     intelligence,
     market,
+    quantitative,
     system,
 )
 
@@ -18,3 +19,4 @@ api_router.include_router(instruments.router)
 api_router.include_router(market.router)
 api_router.include_router(data.router)
 api_router.include_router(intelligence.router)
+api_router.include_router(quantitative.router)
