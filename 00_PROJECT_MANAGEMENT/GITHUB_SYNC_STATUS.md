@@ -10,11 +10,11 @@ storage; only a verified remote hash counts as pushed/verified.
 | Remote state at connection | NOT empty: `main@be16308` "Initial commit", README placeholder only. Merged, history preserved |
 | Current branch | main (tracking origin/main) |
 | Latest local commit | See `git log -1` (this file lags its own commit by design; history below records verified pushes) |
-| Latest verified remote commit | `e865969a5e00db89f08ba88b60346773840ce986` feat(phase-03) — verified by `git ls-remote origin` = local HEAD (superseded by this confirmation commit — see Audit history) |
-| Last successful push | 2026-12-21 — `5850d18..e865969 main -> main`, exit 0 (HTTPS credential manager) |
+| Latest verified remote commit | `abaa93904dd456b37315f5337a340036851310ee` feat(phase-04) — verified by `git ls-remote origin` = local HEAD (superseded by this confirmation commit — see Audit history) |
+| Last successful push | 2026-12-25 — `4bfbb99..abaa939 main -> main`, exit 0 (HTTPS credential manager) |
 | Completed volumes | 0 / 20 (Vol 01 IN PROGRESS) |
 | Pending volumes | 20 (incl. Vol 01 completion) |
-| Tracked files | 208 (at e865969) |
+| Tracked files | 244 (at abaa939) |
 | Uncommitted changes | None except files in current milestone working set |
 | Push failures | None since connection. `gh` CLI session absent (API commands unavailable) — git push works |
 | Excluded files | `.env`/secrets/caches/DBs/binaries via `.gitignore`; licensed/raw datasets external (none acquired yet) — see Files table |
@@ -54,3 +54,4 @@ name superseded before any remote was created for it).
 | 2026-12-21 | Engineering Phase 1 pushed | `734e625` feat(phase-01), 110 tracked files; push exit 0, ls-remote = HEAD → **REMOTE VERIFIED**. Tests: 28 passed, coverage 90.83%, ruff/mypy clean |
 | 2026-12-21 | Engineering Phase 2 pushed | `bcf4817` feat(phase-02), 149 tracked files; push exit 0, ls-remote = HEAD → **REMOTE VERIFIED**. Tests: 58 passed, coverage 93.42%, ruff/mypy clean; live Yahoo ingest 61 bars (local DB gitignored, not committed) |
 | 2026-12-21 | Engineering Phase 3 pushed | `e865969` feat(phase-03), 208 tracked files; push exit 0, ls-remote = HEAD → **REMOTE VERIFIED**. Tests: 74 passed, coverage 91.51%, ruff/mypy clean; live NIFTY analysis (regime BULLISH_TRENDING) |
+| 2026-12-25 | Engineering Phase 4 pushed | `abaa939` feat(quantitative), 244 tracked files; push exit 0, ls-remote = HEAD → **REMOTE VERIFIED**. Tests: 90 passed, coverage 91.42%, ruff clean, mypy clean via api runner (CLI DLL App-Control blocked locally); live NIFTY quant (Sharpe 2.499) |
